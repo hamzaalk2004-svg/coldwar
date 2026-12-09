@@ -1,0 +1,1 @@
+export const flash = { value: 0 }
