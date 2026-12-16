@@ -17,13 +17,11 @@ void main() {
   float vent = 0.22 + sin(uTime * 0.5) * 0.08 + sin(uTime * 1.3) * 0.04;
   p.x = seed.x * 50.0 - 25.0 + p.y * vent;
   p.z = seed.z * 36.0 - 22.0;
-
   vec3 axe = normalize(vec3(vent, 1.0, 0.0));
   vec3 cote = normalize(cross(axe, cameraPosition - p));
   float longueur = 0.35 + r * 0.9;
   float largeur = 0.008 + r * 0.012;
   vec3 monde = p + axe * position.y * longueur + cote * position.x * largeur;
-
   float dist = distance(cameraPosition, p);
   vAlpha = (0.12 + r * 0.3) * smoothstep(2.0, 7.0, dist) * (1.0 - smoothstep(20.0, 40.0, dist));
   vUv = uv;

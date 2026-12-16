@@ -1,19 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter+Tight:wght@400;500&display=swap');
-
+:root { --titre: 'Cinzel', serif; --marque: 'Cinzel', serif; }
 html, body, #root { margin: 0; height: 100%; background: #050607; overflow: hidden; }
 body { font-family: 'Inter Tight', sans-serif; color: #e8e6e1; }
-.scene { position: relative; height: 100dvh; }
-.titre {
-  position: absolute; left: 6vw; bottom: 8vh; z-index: 2; pointer-events: none;
+.scene { position: relative; height: 100dvh; touch-action: none; }
+
+.titre { position: absolute; left: 6vw; bottom: 8vh; z-index: 2; pointer-events: none; }
+.titre h1 {
+  font-family: var(--titre); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: clamp(2.4rem, 9vw, 7.5rem); line-height: 1; margin: 0;
 }
-.titre h1 { font: 400 clamp(3.5rem, 11vw, 9rem)/0.9 'Instrument Serif', serif; margin: 0; }
+.titre { opacity: calc(1 - var(--p, 0) * 6); }
 .titre p { margin: 12px 0 0; opacity: 0.7; }
-.scene::after { /* grain et bords sombres */
+.scene::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(ellipse at center, transparent 45%, #000c 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
 }
-.titre h1 { font-family: 'Cinzel', serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: clamp(2.6rem, 8vw, 7rem); }
-.foudre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-.flashs { position: absolute; top: 16px; right: 16px; z-index: 3; background: #0008; color: #e8e6e1; border: 1px solid #fff3; padding: 8px 12px; font: inherit; cursor: pointer; }
+
+.foudre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: calc(1 - var(--sous, 0) * 1.5); }
+.flashs {
+  position: absolute; top: 16px; right: 16px; z-index: 3; background: #0008; color: #e8e6e1;
+  border: 1px solid #fff3; padding: 8px 12px; font: inherit; cursor: pointer;
+}
+
+/* Écran d'ouverture */
+.entree {
+  position: fixed; inset: 0; z-index: 20; background: #000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 2.4s ease 0.5s;
+}
+.entree.ouvert { opacity: 0; pointer-events: none; }
+.entree .loin { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marque {
+  position: relative; z-index: 1; margin: 0; padding-left: 0.12em;
+  font-family: var(--marque); font-weight: 500;
+  font-size: clamp(4rem, 22vw, 16rem); line-height: 1; letter-spacing: 0.12em;
+  color: #ece9e2; opacity: 0; filter: blur(18px);
+  animation: revele 3s ease-out 0.9s forwards;
+}
+@keyframes revele { to { opacity: 1; filter: blur(0); } }
+.entrer {
+  position: absolute; bottom: 9vh; z-index: 1; background: transparent; border: none;
+  border-bottom: 1px solid #c4101f88; padding: 10px 4px; color: #ece9e2; cursor: pointer;
+  font: 300 0.75rem 'Inter Tight', sans-serif; letter-spacing: 0.55em; text-transform: uppercase;
+  opacity: 0; transition: opacity 1.6s, border-color 0.4s;
+}
+.entrer.pret { opacity: 0.85; }
+.entrer:not(.pret) { pointer-events: none; }
+.entrer:hover { border-color: #c4101f; opacity: 1; }
+.entree.ouvert > .entrer { opacity: 0; transition: opacity 0.3s; }
+.entree.ouvert .marque { opacity: 0; animation: none; transition: opacity 0.5s; }
+
+/* Voyage : eau, repères, indice de défilement */
+.sous { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgb(4, 26, 34); opacity: calc(var(--sous, 0) * 0.75); }
+.hud {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  font: 300 0.7rem 'Inter Tight', sans-serif; letter-spacing: 0.4em; text-transform: uppercase;
+}
+.stades { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; text-align: right; }
+.stades span { opacity: 0.25; transition: opacity 0.6s; }
+body[data-stade="1"] .st1, body[data-stade="2"] .st2, body[data-stade="3"] .st3 { opacity: 0.95; }
+.indice { position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: calc(1 - var(--p, 0) * 25); }
+.indice i { width: 1px; height: 38px; background: linear-gradient(#ece9e2, transparent); animation: coule 2s ease-in-out infinite; }
+@keyframes coule {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}

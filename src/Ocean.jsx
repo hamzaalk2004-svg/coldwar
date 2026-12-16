@@ -9,7 +9,7 @@ varying vec3 vPos;
 varying vec3 vN;
 void main() {
   vec2 q = position.xy / 200.0;
-  q = q * abs(q) * 0.8 + q * 0.2; // plus de détails près de la caméra
+  q = q * abs(q) * 0.8 + q * 0.2;
   vec3 pos = vec3(q.x * 200.0, 0.0, -q.y * 200.0);
   vec2 p = pos.xz;
   vec3 tg = vec3(1, 0, 0), bn = vec3(0, 0, 1);

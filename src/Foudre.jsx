@@ -97,10 +97,10 @@ export default function Foudre() {
 
       const t = now - debut
       let force, visible = 1
-      if (t < 110) { force = 0.25; visible = t / 110 }            // la descente
-      else if (t < 190) force = 1                                  // le claquement
+      if (t < 110) { force = 0.25; visible = t / 110 }
+      else if (t < 190) force = 1
       else if (t < 290) force = 0.2
-      else if (t < 350) force = actif.current ? 0.75 : 0.2         // le retour
+      else if (t < 350) force = actif.current ? 0.75 : 0.2
       else force = 0.5 * Math.exp(-(t - 350) / 160)
       if (force < 0.01) { eclair = null; return }
 
@@ -114,8 +114,13 @@ export default function Foudre() {
       if (actif.current && t >= 110) flash.value = force * eclair.proche
     }
 
+    const frappe = () => (prochain = 0)
+    addEventListener('eclair', frappe)
     id = requestAnimationFrame(boucle)
-    return () => cancelAnimationFrame(id)
+    return () => {
+      cancelAnimationFrame(id)
+      removeEventListener('eclair', frappe)
+    }
   }, [])
 
   return (

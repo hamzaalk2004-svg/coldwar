@@ -1,17 +1,51 @@
+import { Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
+import { Vector3 } from 'three'
 import Ocean from './Ocean'
 import Sky from './Sky'
-import Foudre from './Foudre'
 import Pluie from './Pluie'
-import { Suspense } from 'react'
 import Bateau from './Bateau'
+import Bunker from './Bunker'
+import Foudre from './Foudre'
+import Entree from './Entree'
+import Defilement from './Defilement'
+import Hud from './Hud'
+import { etat, defile } from './flash'
 
-function Houle() {
-  useFrame(({ camera, clock }) => {
+const sm = x => {
+  const t = Math.min(Math.max(x, 0), 1)
+  return t * t * (3 - 2 * t)
+}
+// étapes du voyage : position de la caméra et point regardé
+const P1 = new Vector3(3.5, 2.4, 9), L1 = new Vector3(2.5, 1.2, 3)
+const P2 = new Vector3(1.5, -14, 5), L2 = new Vector3(0, -22, -10)
+const P3 = new Vector3(0, -21.2, -12), L3 = new Vector3(0, -21.6, -25)
+const pos = new Vector3(), cible = new Vector3()
+
+function Camera() {
+  useFrame(({ camera, clock }, dt) => {
     const t = clock.elapsedTime
-    camera.position.y = 4 + Math.sin(t * 0.7) * 0.5
-    camera.lookAt(0, 3, 0)
-    camera.rotation.z = Math.sin(t * 0.45) * 0.025
+    let k = 0
+    if (etat.debut) {
+      const s = Math.min((performance.now() - etat.debut) / 7000, 1)
+      k = s * s * (3 - 2 * s)
+    }
+    defile.lisse += (defile.cible - defile.lisse) * Math.min(1, dt * 2.5)
+    const p = defile.lisse
+    const e1 = sm(p / 0.35), e2 = sm((p - 0.35) / 0.35), e3 = sm((p - 0.7) / 0.3)
+
+    pos.set(0, 9 - 5 * k + Math.sin(t * 0.7) * 0.5 * (1 - e1), 26 - 10 * k)
+    cible.set(0, 3, 0)
+    pos.lerp(P1, e1).lerp(P2, e2).lerp(P3, e3)
+    cible.lerp(L1, e1).lerp(L2, e2).lerp(L3, e3)
+    camera.position.copy(pos)
+    camera.lookAt(cible)
+    camera.rotation.z = Math.sin(t * 0.45) * 0.025 * (1 - e2)
+
+    const css = document.documentElement.style
+    css.setProperty('--p', p.toFixed(4))
+    css.setProperty('--sous', (sm(-pos.y / 3) * (1 - 0.5 * e3)).toFixed(3))
+    document.body.dataset.stade = p < 0.35 ? '1' : p < 0.7 ? '2' : '3'
   })
   return null
 }
@@ -19,20 +53,25 @@ function Houle() {
 export default function App() {
   return (
     <main className="scene">
-      <Canvas camera={{ position: [0, 4, 16], fov: 55 }} dpr={[1, 1.5]}>
+      <Canvas camera={{ position: [0, 9, 26], fov: 55 }} dpr={[1, 1.5]}>
         <Sky />
         <Ocean />
         <Pluie />
         <Suspense fallback={null}>
-  <Bateau />
-</Suspense>
-        <Houle />
+          <Bateau />
+        </Suspense>
+        <Bunker />
+        <Camera />
       </Canvas>
+      <div className="sous" />
       <Foudre />
       <div className="titre">
         <h1>Coldwar</h1>
         <p>H2V</p>
       </div>
+      <Hud />
+      <Defilement />
+      <Entree />
     </main>
   )
 }
