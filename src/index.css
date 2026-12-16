@@ -68,3 +68,28 @@ body[data-stade="1"] .st1, body[data-stade="2"] .st2, body[data-stade="3"] .st3 
   51% { transform: scaleY(1); transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
+
+/* Écrans du bunker et panneau d'un morceau */
+.etiquette {
+  text-align: center; white-space: nowrap; color: #ece9e2; pointer-events: none;
+  font: 500 0.7rem 'Cinzel', serif; letter-spacing: 0.22em;
+  opacity: calc((var(--p, 0) - 0.9) * 10); transition: opacity 0.5s;
+}
+.etiquette b { display: block; font: 300 0.6rem 'Inter Tight', sans-serif; letter-spacing: 0.4em; opacity: 0.6; margin-bottom: 4px; }
+body[data-focus="1"] .etiquette { opacity: 0; }
+.panneau {
+  position: absolute; left: 6vw; bottom: 9vh; z-index: 3; max-width: 80vw;
+  animation: apparait 0.8s ease-out both;
+}
+@keyframes apparait { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.panneau .num { font: 300 0.75rem 'Inter Tight', sans-serif; letter-spacing: 0.5em; opacity: 0.6; }
+.panneau h2 { font: 600 clamp(2rem, 7vw, 5rem)/1 'Cinzel', serif; letter-spacing: 0.06em; margin: 10px 0 8px; }
+.panneau p { margin: 0 0 22px; opacity: 0.75; letter-spacing: 0.08em; }
+.panneau button {
+  background: transparent; color: #ece9e2; border: none; cursor: pointer;
+  font: 300 0.75rem 'Inter Tight', sans-serif; letter-spacing: 0.4em; text-transform: uppercase; padding: 10px 4px;
+}
+.panneau .ecoute { border-bottom: 1px solid #c4101f; }
+.panneau small { display: block; margin-top: 12px; opacity: 0.55; letter-spacing: 0.1em; }
+.panneau nav { display: flex; gap: 22px; margin-top: 26px; opacity: 0.7; }
+.panneau button:hover { color: #fff; }

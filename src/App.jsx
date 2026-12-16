@@ -10,7 +10,9 @@ import Foudre from './Foudre'
 import Entree from './Entree'
 import Defilement from './Defilement'
 import Hud from './Hud'
-import { etat, defile } from './flash'
+import Panneau from './Panneau'
+import { etat, defile, choix } from './flash'
+import { POS_X } from './morceaux'
 
 const sm = x => {
   const t = Math.min(Math.max(x, 0), 1)
@@ -20,7 +22,7 @@ const sm = x => {
 const P1 = new Vector3(3.5, 2.4, 9), L1 = new Vector3(2.5, 1.2, 3)
 const P2 = new Vector3(1.5, -14, 5), L2 = new Vector3(0, -22, -10)
 const P3 = new Vector3(0, -21.2, -12), L3 = new Vector3(0, -21.6, -25)
-const pos = new Vector3(), cible = new Vector3()
+const pos = new Vector3(), cible = new Vector3(), F = new Vector3(), LF = new Vector3()
 
 function Camera() {
   useFrame(({ camera, clock }, dt) => {
@@ -38,6 +40,12 @@ function Camera() {
     cible.set(0, 3, 0)
     pos.lerp(P1, e1).lerp(P2, e2).lerp(P3, e3)
     cible.lerp(L1, e1).lerp(L2, e2).lerp(L3, e3)
+    choix.foc += ((choix.actif >= 0 ? 1 : 0) - choix.foc) * Math.min(1, dt * 3)
+    if (choix.foc > 0.001) {
+      const x = POS_X[Math.max(choix.dernier, 0)]
+      pos.lerp(F.set(x, -21.6, -21.5), choix.foc)
+      cible.lerp(LF.set(x, -21.6, -24.9), choix.foc)
+    }
     camera.position.copy(pos)
     camera.lookAt(cible)
     camera.rotation.z = Math.sin(t * 0.45) * 0.025 * (1 - e2)
@@ -70,6 +78,7 @@ export default function App() {
         <p>H2V</p>
       </div>
       <Hud />
+      <Panneau />
       <Defilement />
       <Entree />
     </main>

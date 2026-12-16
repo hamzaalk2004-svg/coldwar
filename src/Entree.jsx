@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { etat } from './flash'
+import { etat, son } from './flash'
 
 const alea = (a, b) => a + Math.random() * (b - a)
 const hash = (x, y) => {
@@ -63,9 +63,10 @@ export default function Entree() {
     setOuvert(true)
     etat.debut = performance.now()
     window.dispatchEvent(new Event('eclair'))
-    const son = new Audio('/audio/intro.mp3')
-    son.loop = true
-    son.play().catch(() => {})
+    const intro = new Audio('/audio/intro.mp3')
+    intro.loop = true
+    intro.play().catch(() => {})
+    son.intro = intro
     setTimeout(() => (fin.current = true), 3500)
   }
 
