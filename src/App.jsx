@@ -15,6 +15,7 @@ import Aimant from './Aimant'
 import Etiquettes from './Etiquettes'
 import { etat, defile, choix } from './flash'
 import { POS_X } from './morceaux'
+import Liens from './Liens.jsx'
 
 const sm = x => {
   const t = Math.min(Math.max(x, 0), 1)
@@ -90,6 +91,7 @@ export default function App() {
       <Hud />
       <Etiquettes />
       <Panneau />
+      <Liens />
       <Aimant />
       <Defilement />
       <Entree />

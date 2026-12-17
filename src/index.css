@@ -17,7 +17,7 @@ body { font-family: 'Inter Tight', sans-serif; color: #e8e6e1; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
 }
 
-.foudre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: calc(1 - var(--sous, 0) * 1.5); }
+.foudre { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: calc(1 - var(--p, 0) * 3); }
 .flashs {
   position: absolute; top: 16px; right: 16px; z-index: 3; background: #0008; color: #e8e6e1;
   border: 1px solid #fff3; padding: 8px 12px; font: inherit; cursor: pointer;
@@ -69,14 +69,21 @@ body[data-stade="1"] .st1, body[data-stade="2"] .st2, body[data-stade="3"] .st3 
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* Écrans du bunker et panneau d'un morceau */
+/* Titres sur les plaques des tableaux */
+.etiquettes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .etiquette {
-  text-align: center; white-space: nowrap; color: #ece9e2; pointer-events: none;
-  font: 500 0.7rem 'Cinzel', serif; letter-spacing: 0.22em;
+  position: absolute; left: 0; top: 0;
+  text-align: center; color: #21170a; pointer-events: none; text-shadow: 0 1px 0 rgba(255, 238, 180, 0.35);
+  font: 700 0.62rem/1.15 'Cinzel', serif; letter-spacing: 0.08em;
   opacity: calc((var(--p, 0) - 0.9) * 10); transition: opacity 0.5s;
 }
-.etiquette b { display: block; font: 300 0.6rem 'Inter Tight', sans-serif; letter-spacing: 0.4em; opacity: 0.6; margin-bottom: 4px; }
+.etiquette b { display: block; font-weight: 400; font-size: 0.65em; letter-spacing: 0.4em; opacity: 0.7; margin: 0 0 0.15em; }
 body[data-focus="1"] .etiquette { opacity: 0; }
+
+/* Aimant : éclairs entre les tableaux et le curseur */
+.aimant { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+
+/* Panneau d'un morceau */
 .panneau {
   position: absolute; left: 6vw; bottom: 9vh; z-index: 3; max-width: 80vw;
   animation: apparait 0.8s ease-out both;
@@ -93,11 +100,26 @@ body[data-focus="1"] .etiquette { opacity: 0; }
 .panneau small { display: block; margin-top: 12px; opacity: 0.55; letter-spacing: 0.1em; }
 .panneau nav { display: flex; gap: 22px; margin-top: 26px; opacity: 0.7; }
 .panneau button:hover { color: #fff; }
-.aimant { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
-.etiquette {
-  position: absolute; left: 0; top: 0;
-  text-align: center; color: #ece9e2; pointer-events: none;
-  font: 500 0.62rem/1.4 'Cinzel', serif; letter-spacing: 0.14em;
-  opacity: calc((var(--p, 0) - 0.9) * 10); transition: opacity 0.5s;
+/* Liens : écouter, suivre, contact */
+.liens {
+  position: absolute; left: 0; right: 0; bottom: 3vh; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  opacity: 0; pointer-events: none; transition: opacity 0.8s;
+  font: 300 0.7rem 'Inter Tight', sans-serif; letter-spacing: 0.4em; text-transform: uppercase;
 }
-.etiquettes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+body[data-stade="3"] .liens { opacity: 1; pointer-events: auto; }
+body[data-focus="1"] .liens { opacity: 0; pointer-events: none; }
+.liens nav { display: flex; gap: 28px; }
+.liens button, .liens a, .liens .bientot {
+  color: #ece9e2; background: none; border: none; cursor: pointer; font: inherit;
+  letter-spacing: inherit; text-transform: inherit; text-decoration: none; padding: 8px 4px; opacity: 0.8;
+}
+.liens button:hover, .liens a:hover, .liens button.actif { opacity: 1; color: #fff; }
+.liens .liste {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 16px 28px; background: #000b; border: 1px solid #ffffff22;
+}
+.liens .bientot { cursor: default; opacity: 0.55; }
+.liens .bientot em { margin-left: 1em; font-style: normal; letter-spacing: 0.2em; opacity: 0.6; }
+.liens .ferme { margin-top: 8px; opacity: 0.5; }
+.liens .credits { margin: 0; font-size: 0.55rem; letter-spacing: 0.2em; opacity: 0.35; text-transform: none; }

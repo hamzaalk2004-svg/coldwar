@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { MORCEAUX } from './morceaux'
 import { choix } from './flash'
 
-// Titres posés sur les écrans du bunker, toujours gardés à l'intérieur de l'écran
+// Titres écrits sur les plaques des tableaux
 export default function Etiquettes() {
   const refs = useRef([])
   useEffect(() => {
@@ -14,11 +14,11 @@ export default function Etiquettes() {
         if (!el || !r) return
         const marge = 60
         const x = Math.min(Math.max(r.x, marge), innerWidth - marge)
-        el.style.transform = `translate(${x}px, ${r.y}px) translate(-50%, -50%)`
-        el.style.width = `${Math.max(r.w, 70)}px`
-        el.style.fontSize = `${Math.min(12, Math.max(8, r.w * 0.085))}px`
-        el.style.letterSpacing = '0.1em'
-        el.style.whiteSpace = 'normal'
+        el.style.transform = `translate(${x}px, ${r.ly}px) translate(-50%, -50%)`
+        el.style.width = `${r.w * 0.8}px`
+        el.style.fontSize = `${Math.min(14, Math.max(8, r.w * 0.06))}px`
+        el.style.letterSpacing = '0.08em'
+        el.style.whiteSpace = 'nowrap'
         el.style.display = r.ok ? '' : 'none'
       })
     }

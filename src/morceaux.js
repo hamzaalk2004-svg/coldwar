@@ -1,5 +1,7 @@
 // Les 5 titres de COLDWAR. Modifie ici les textes et les noms de fichiers.
 // Les extraits vont dans public/audio/extraits/ (ex. epaulard.mp3).
+// Pour mettre ta propre image dans le cadre, ajoute à un morceau :
+//   visuel: '/art/epaulard.jpg'   (image dans public/art/)
 export const POS_X = [-6, -3, 0, 3, 6]
 
 export const MORCEAUX = [

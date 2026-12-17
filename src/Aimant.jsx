@@ -31,13 +31,18 @@ export default function Aimant() {
     }
     const bouge = e => (p = { x: e.clientX, y: e.clientY, souris: e.pointerType === 'mouse' })
     const relache = e => {
-      bouge(e)
-      if (pret()) {
-        const i = proche()
-        if (i >= 0) choisir(i)
+        bouge(e)
+        // un clic sur un bouton ou un lien ne doit pas ouvrir un tableau
+        if (e.target.closest && e.target.closest('button, a')) {
+          if (e.pointerType !== 'mouse') p = null
+          return
+        }
+        if (pret()) {
+          const i = proche()
+          if (i >= 0) choisir(i)
+        }
+        if (e.pointerType !== 'mouse') p = null
       }
-      if (e.pointerType !== 'mouse') p = null
-    }
     addEventListener('pointermove', bouge)
     addEventListener('pointerdown', bouge)
     addEventListener('pointerup', relache)
