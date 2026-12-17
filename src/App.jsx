@@ -11,6 +11,8 @@ import Entree from './Entree'
 import Defilement from './Defilement'
 import Hud from './Hud'
 import Panneau from './Panneau'
+import Aimant from './Aimant'
+import Etiquettes from './Etiquettes'
 import { etat, defile, choix } from './flash'
 import { POS_X } from './morceaux'
 
@@ -25,7 +27,7 @@ const P3 = new Vector3(0, -21.2, -12), L3 = new Vector3(0, -21.6, -25)
 const pos = new Vector3(), cible = new Vector3(), F = new Vector3(), LF = new Vector3()
 
 function Camera() {
-  useFrame(({ camera, clock }, dt) => {
+  useFrame(({ camera, clock, size }, dt) => {
     const t = clock.elapsedTime
     let k = 0
     if (etat.debut) {
@@ -35,24 +37,32 @@ function Camera() {
     defile.lisse += (defile.cible - defile.lisse) * Math.min(1, dt * 2.5)
     const p = defile.lisse
     const e1 = sm(p / 0.35), e2 = sm((p - 0.35) / 0.35), e3 = sm((p - 0.7) / 0.3)
+    const ratio = size.width / size.height
+    P3.z = -24.9 + Math.min(12.9, Math.max(7, 12 / ratio))
 
     pos.set(0, 9 - 5 * k + Math.sin(t * 0.7) * 0.5 * (1 - e1), 26 - 10 * k)
     cible.set(0, 3, 0)
     pos.lerp(P1, e1).lerp(P2, e2).lerp(P3, e3)
     cible.lerp(L1, e1).lerp(L2, e2).lerp(L3, e3)
+
+    // zoom sur l'écran choisi
     choix.foc += ((choix.actif >= 0 ? 1 : 0) - choix.foc) * Math.min(1, dt * 3)
     if (choix.foc > 0.001) {
       const x = POS_X[Math.max(choix.dernier, 0)]
       pos.lerp(F.set(x, -21.6, -21.5), choix.foc)
       cible.lerp(LF.set(x, -21.6, -24.9), choix.foc)
     }
+
+    // écran étroit (téléphone) : on élargit le champ pour voir les 5 écrans
+    camera.fov = 55 + Math.min(40, Math.max(0, (1.6 - ratio) * 35)) * e3
+    camera.updateProjectionMatrix()
     camera.position.copy(pos)
     camera.lookAt(cible)
     camera.rotation.z = Math.sin(t * 0.45) * 0.025 * (1 - e2)
 
     const css = document.documentElement.style
     css.setProperty('--p', p.toFixed(4))
-    css.setProperty('--sous', (sm(-pos.y / 3) * (1 - 0.5 * e3)).toFixed(3))
+    css.setProperty('--sous', (sm(-pos.y / 3) * (1 - 0.85 * e3)).toFixed(3))
     document.body.dataset.stade = p < 0.35 ? '1' : p < 0.7 ? '2' : '3'
   })
   return null
@@ -78,7 +88,9 @@ export default function App() {
         <p>H2V</p>
       </div>
       <Hud />
+      <Etiquettes />
       <Panneau />
+      <Aimant />
       <Defilement />
       <Entree />
     </main>
