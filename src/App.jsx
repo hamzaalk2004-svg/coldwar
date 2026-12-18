@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Vector3 } from 'three'
 import Ocean from './Ocean'
@@ -10,7 +10,7 @@ import Foudre from './Foudre'
 import Entree from './Entree'
 import Defilement from './Defilement'
 import Hud from './Hud'
-import Panneau from './Panneau'
+import Monde from './Monde'
 import Aimant from './Aimant'
 import Etiquettes from './Etiquettes'
 import { etat, defile, choix } from './flash'
@@ -79,9 +79,10 @@ function Camera() {
 }
 
 export default function App() {
+  const [dans, setDans] = useState(false) // true quand on est dans le monde d'un morceau
   return (
     <main className="scene">
-      <Canvas camera={{ position: [0, 9, 26], fov: 55 }} dpr={MOBILE ? [1, 1.25] : [1, 1.5]}>
+      <Canvas frameloop={dans ? 'never' : 'always'} camera={{ position: [0, 9, 26], fov: 55 }} dpr={MOBILE ? [1, 1.25] : [1, 1.5]}>
         <Sky />
         <Ocean />
         <Pluie />
@@ -99,7 +100,7 @@ export default function App() {
       </div>
       <Hud />
       <Etiquettes />
-      <Panneau />
+      <Monde onChange={setDans} />
       <Liens />
       <Aimant />
       <Defilement />

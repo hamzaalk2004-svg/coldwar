@@ -5,8 +5,8 @@ import { POS_X } from './morceaux'
 // Lit la molette, le doigt et le clavier : avance dans le voyage, et fait défiler les tableaux sur téléphone
 export default function Defilement() {
   useEffect(() => {
-    const libre = () => etat.debut && performance.now() - etat.debut > 6000
-    const bouge = d => {
+    const libre = () => etat.debut && performance.now() - etat.debut > 6000 && choix.actif < 0
+        const bouge = d => {
       if (libre()) defile.cible = Math.min(1, Math.max(0, defile.cible + d))
     }
     const roue = e => bouge(e.deltaY / 3500)
