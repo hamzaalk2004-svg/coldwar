@@ -16,6 +16,8 @@ import Etiquettes from './Etiquettes'
 import { etat, defile, choix } from './flash'
 import { POS_X } from './morceaux'
 import Liens from './Liens.jsx'
+import Fps from './Fps'
+import { MOBILE } from './appareil'
 
 const sm = x => {
   const t = Math.min(Math.max(x, 0), 1)
@@ -72,7 +74,7 @@ function Camera() {
 export default function App() {
   return (
     <main className="scene">
-      <Canvas camera={{ position: [0, 9, 26], fov: 55 }} dpr={[1, 1.5]}>
+      <Canvas camera={{ position: [0, 9, 26], fov: 55 }} dpr={MOBILE ? [1, 1.25] : [1, 1.5]}>
         <Sky />
         <Ocean />
         <Pluie />
@@ -94,6 +96,7 @@ export default function App() {
       <Liens />
       <Aimant />
       <Defilement />
+      <Fps />
       <Entree />
     </main>
   )

@@ -1,8 +1,9 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { flash } from './flash'
+import { MOBILE } from './appareil'
 
-const N = 4000
+const N = MOBILE ? 1800 : 4000
 
 const vertex = `
 attribute vec3 seed;

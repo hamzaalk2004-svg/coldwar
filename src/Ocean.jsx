@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { ciel } from './ciel'
 import { flash } from './flash'
+import { MOBILE } from './appareil'
 
 const vertex = `
 uniform float uTime;
@@ -66,8 +67,7 @@ export default function Ocean() {
   })
   return (
     <mesh frustumCulled={false}>
-      <planeGeometry args={[400, 400, 256, 256]} />
-      <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={vertex}
+<planeGeometry args={[400, 400, MOBILE ? 128 : 256, MOBILE ? 128 : 256]} />      <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={vertex}
         fragmentShader={fragment} />
     </mesh>
   )
