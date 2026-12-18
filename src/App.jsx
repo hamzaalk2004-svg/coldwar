@@ -41,23 +41,27 @@ function Camera() {
     const p = defile.lisse
     const e1 = sm(p / 0.35), e2 = sm((p - 0.35) / 0.35), e3 = sm((p - 0.7) / 0.3)
     const ratio = size.width / size.height
-    P3.z = -24.9 + Math.min(12.9, Math.max(7, 12 / ratio))
+    const portrait = ratio < 1 // téléphone : un tableau à la fois, qu'on fait défiler en glissant
+    choix.cxl += (choix.cx - choix.cxl) * Math.min(1, dt * 6)
+    P3.x = portrait ? choix.cxl : 0
+    L3.x = P3.x
+    P3.z = -24.9 + (portrait ? 7.5 : Math.min(12.9, Math.max(7, 12 / ratio)))
 
     pos.set(0, 9 - 5 * k + Math.sin(t * 0.7) * 0.5 * (1 - e1), 26 - 10 * k)
     cible.set(0, 3, 0)
     pos.lerp(P1, e1).lerp(P2, e2).lerp(P3, e3)
     cible.lerp(L1, e1).lerp(L2, e2).lerp(L3, e3)
 
-    // zoom sur l'écran choisi
+    // zoom sur le tableau choisi
     choix.foc += ((choix.actif >= 0 ? 1 : 0) - choix.foc) * Math.min(1, dt * 3)
     if (choix.foc > 0.001) {
       const x = POS_X[Math.max(choix.dernier, 0)]
-      pos.lerp(F.set(x, -21.6, -21.5), choix.foc)
+      pos.lerp(F.set(x, -21.6, portrait ? -19.3 : -21.5), choix.foc)
       cible.lerp(LF.set(x, -21.6, -24.9), choix.foc)
     }
 
-    // écran étroit (téléphone) : on élargit le champ pour voir les 5 écrans
-    camera.fov = 55 + Math.min(40, Math.max(0, (1.6 - ratio) * 35)) * e3
+    // fenêtre large mais basse ou étroite : on ajuste le champ pour voir les tableaux
+    camera.fov = 55 + (portrait ? 0 : Math.min(40, Math.max(0, (1.6 - ratio) * 35))) * e3
     camera.updateProjectionMatrix()
     camera.position.copy(pos)
     camera.lookAt(cible)
@@ -66,6 +70,9 @@ function Camera() {
     const css = document.documentElement.style
     css.setProperty('--p', p.toFixed(4))
     css.setProperty('--sous', (sm(-pos.y / 3) * (1 - 0.85 * e3)).toFixed(3))
+    const idx = POS_X.reduce((m, x, n) => (Math.abs(x - choix.cxl) < Math.abs(POS_X[m] - choix.cxl) ? n : m), 0)
+    document.body.dataset.carrousel = portrait ? '1' : '0'
+    document.body.dataset.index = String(idx)
     document.body.dataset.stade = p < 0.35 ? '1' : p < 0.7 ? '2' : '3'
   })
   return null

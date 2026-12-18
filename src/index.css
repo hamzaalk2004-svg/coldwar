@@ -125,3 +125,14 @@ body[data-focus="1"] .liens { opacity: 0; pointer-events: none; }
 .liens .credits { margin: 0; font-size: 0.55rem; letter-spacing: 0.2em; opacity: 0.35; text-transform: none; }
 /* Compteur d'images par seconde (?fps) */
 .fps { position: fixed; top: 10px; left: 10px; z-index: 30; padding: 4px 8px; background: #000a; color: #7dff9a; font: 12px monospace; pointer-events: none; }
+/* Téléphone : repères discrets et points de navigation */
+.pager { position: absolute; top: 12vh; left: 50%; transform: translateX(-50%); display: none; gap: 10px; }
+.pager i { width: 6px; height: 6px; border-radius: 50%; background: #ece9e2; opacity: 0.25; transition: opacity 0.4s; }
+body[data-stade="3"][data-carrousel="1"] .pager { display: flex; }
+body[data-index="0"] .pt0, body[data-index="1"] .pt1, body[data-index="2"] .pt2,
+body[data-index="3"] .pt3, body[data-index="4"] .pt4 { opacity: 1; }
+@media (max-width: 700px) {
+  .stades { right: auto; left: 50%; top: 7vh; transform: translateX(-50%); }
+  .stades span { display: none; }
+  body[data-stade="1"] .st1, body[data-stade="2"] .st2, body[data-stade="3"] .st3 { display: block; }
+}

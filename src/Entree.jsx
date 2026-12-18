@@ -78,7 +78,7 @@ export default function Entree() {
   useEffect(() => {
     const c = canvas.current, g = c.getContext('2d')
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const { froid, rouge } = nuages(192, 96)
+    const { froid, rouge } = nuages(360, 160)
     let id, debut = -1e9, prochain = performance.now() + 700, bolts = []
 
     function boucle(now) {
@@ -115,15 +115,16 @@ export default function Entree() {
       g.globalAlpha = 1
       g.fillStyle = '#000'
       g.fillRect(0, 0, W, H)
-      const dec = (now * 0.006) % W
-      for (const X of [-dec, W - dec]) {
-        g.globalAlpha = 0.3 + f * 0.3
-        g.drawImage(froid, X, 0, W, H * 0.62)
-        g.globalCompositeOperation = 'lighter'
-        g.globalAlpha = Math.min(f * 0.9, 1)
-        g.drawImage(rouge, X, 0, W, H * 0.62)
-        g.globalCompositeOperation = 'source-over'
-      }
+      const hc = H * 0.62, tw = hc * 2 // la tuile garde ses proportions, même en portrait
+const dec = (now * 0.006) % tw
+for (let X = -dec; X < W; X += tw) {
+  g.globalAlpha = 0.3 + f * 0.3
+  g.drawImage(froid, X, 0, tw, hc)
+  g.globalCompositeOperation = 'lighter'
+  g.globalAlpha = Math.min(f * 0.9, 1)
+  g.drawImage(rouge, X, 0, tw, hc)
+  g.globalCompositeOperation = 'source-over'
+}
       g.globalAlpha = 1
       const bas = g.createLinearGradient(0, H * 0.1, 0, H * 0.62)
       bas.addColorStop(0, 'rgba(0,0,0,0)')
